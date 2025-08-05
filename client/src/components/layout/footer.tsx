@@ -1,3 +1,6 @@
+import { Link } from "wouter";
+import { Home } from "lucide-react";
+
 export default function Footer() {
   return (
     <footer className="bg-slate-800 text-white mt-16">
@@ -6,7 +9,7 @@ export default function Footer() {
           <div>
             <div className="flex items-center space-x-3 mb-4">
               <div className="bg-primary p-2 rounded-lg">
-                <i className="fas fa-home text-xl"></i>
+                <Home className="h-5 w-5" />
               </div>
               <span className="text-xl font-bold">Tenant Helper</span>
             </div>
@@ -17,10 +20,9 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold mb-3">Quick Links</h4>
             <ul className="space-y-2 text-sm text-slate-300">
-              <li><a href="#" className="hover:text-white transition-colors">Privacy Policy</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Terms of Service</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Contact Us</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">About</a></li>
+              <li><Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
+              <li><Link href="/contact" className="hover:text-white transition-colors">Contact Us</Link></li>
+              <li><Link href="/about" className="hover:text-white transition-colors">About</Link></li>
             </ul>
           </div>
           <div>
@@ -31,7 +33,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="border-t border-slate-700 pt-6 text-center text-sm text-slate-400">
-          <p>&copy; 2024 Tenant Helper. All rights reserved.</p>
+          <p>&copy; 2025 Tenant Helper. All rights reserved.</p>
         </div>
       </div>
     </footer>
