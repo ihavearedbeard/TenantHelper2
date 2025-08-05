@@ -48,10 +48,14 @@ export default function LegalChecker() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    console.log("Form submitted", answers);
     
     // Check if all questions are answered
     const allAnswered = legalQuestions.every(q => answers[q.id]);
+    console.log("All answered:", allAnswered, answers);
+    
     if (!allAnswered) {
+      console.log("Not all questions answered");
       return;
     }
 
@@ -59,6 +63,8 @@ export default function LegalChecker() {
     const redFlagsDetected = legalQuestions.some(q => 
       answers[q.id] === q.redFlag
     );
+    
+    console.log("Red flags detected:", redFlagsDetected);
 
     setHasRedFlags(redFlagsDetected);
     setShowResults(true);
@@ -100,13 +106,21 @@ export default function LegalChecker() {
           ))}
 
           {/* Submit Button */}
-          <Button 
-            type="submit" 
-            className="bg-secondary hover:bg-green-700 text-white"
-            disabled={!allQuestionsAnswered}
-          >
-            Analyze My Situation <Search className="ml-2 h-4 w-4" />
-          </Button>
+          <div className="space-y-2">
+            <Button 
+              type="submit" 
+              className="bg-secondary hover:bg-green-700 text-white disabled:bg-gray-400"
+              disabled={!allQuestionsAnswered}
+            >
+              Analyze My Situation <Search className="ml-2 h-4 w-4" />
+            </Button>
+            {!allQuestionsAnswered && (
+              <p className="text-sm text-slate-500">Please answer all questions to continue</p>
+            )}
+            <p className="text-xs text-slate-400">
+              Questions answered: {Object.keys(answers).length}/{legalQuestions.length}
+            </p>
+          </div>
         </form>
       </Card>
 
