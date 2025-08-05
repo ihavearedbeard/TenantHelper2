@@ -71,23 +71,25 @@ const rightsTopics = [
 export default function KnowYourRights() {
   const [expandedTopic, setExpandedTopic] = useState<string | null>(null);
   const topicRefs = useRef<{ [key: string]: HTMLDivElement | null }>({});
+  const contentRefs = useRef<{ [key: string]: HTMLDivElement | null }>({});
 
   const toggleTopic = (topicId: string) => {
     const isCurrentlyExpanded = expandedTopic === topicId;
     setExpandedTopic(isCurrentlyExpanded ? null : topicId);
     
-    // Scroll to the topic header after a brief delay to allow expansion animation
+    // Scroll to the expanded content after a brief delay to allow expansion animation
     if (!isCurrentlyExpanded) {
       setTimeout(() => {
-        const topicElement = topicRefs.current[topicId];
-        if (topicElement) {
-          topicElement.scrollIntoView({ 
+        const contentElement = contentRefs.current[topicId];
+        if (contentElement) {
+          // Scroll to show the "What You Need to Know" section at the top
+          contentElement.scrollIntoView({ 
             behavior: 'smooth', 
             block: 'start',
             inline: 'nearest'
           });
         }
-      }, 100);
+      }, 150);
     }
   };
 
@@ -138,7 +140,10 @@ export default function KnowYourRights() {
               {/* Expanded Content */}
               {isExpanded && (
                 <CardContent className="pt-0 pb-6 px-6">
-                  <div className="border-t border-slate-200 pt-6">
+                  <div 
+                    className="border-t border-slate-200 pt-6"
+                    ref={(el) => { contentRefs.current[topic.id] = el; }}
+                  >
                     {/* Detailed Explanation */}
                     <div className="mb-6">
                       <h4 className="text-lg font-medium text-slate-900 mb-3">What You Need to Know</h4>
