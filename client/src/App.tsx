@@ -3,7 +3,6 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { BackToTop } from "@/components/ui/back-to-top";
 import NotFound from "@/pages/not-found";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
@@ -34,7 +33,6 @@ function App() {
             <Router />
           </main>
           <Footer />
-          <BackToTop />
         </div>
         <Toaster />
       </TooltipProvider>

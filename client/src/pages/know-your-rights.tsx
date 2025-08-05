@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { DollarSign, UserX, Scale, Wrench, ChevronDown, ChevronUp, AlertTriangle, ExternalLink, FileText } from "lucide-react";
@@ -70,27 +70,9 @@ const rightsTopics = [
 
 export default function KnowYourRights() {
   const [expandedTopic, setExpandedTopic] = useState<string | null>(null);
-  const topicRefs = useRef<{ [key: string]: HTMLDivElement | null }>({});
-  const contentRefs = useRef<{ [key: string]: HTMLDivElement | null }>({});
 
   const toggleTopic = (topicId: string) => {
-    const isCurrentlyExpanded = expandedTopic === topicId;
-    setExpandedTopic(isCurrentlyExpanded ? null : topicId);
-    
-    // Scroll to the expanded content after a brief delay to allow expansion animation
-    if (!isCurrentlyExpanded) {
-      setTimeout(() => {
-        const contentElement = contentRefs.current[topicId];
-        if (contentElement) {
-          // Scroll to show the "What You Need to Know" section at the top
-          contentElement.scrollIntoView({ 
-            behavior: 'smooth', 
-            block: 'start',
-            inline: 'nearest'
-          });
-        }
-      }, 150);
-    }
+    setExpandedTopic(expandedTopic === topicId ? null : topicId);
   };
 
   return (
@@ -109,11 +91,7 @@ export default function KnowYourRights() {
           const isExpanded = expandedTopic === topic.id;
           
           return (
-            <Card 
-              key={topic.id} 
-              className="border border-slate-200 overflow-hidden"
-              ref={(el) => { topicRefs.current[topic.id] = el; }}
-            >
+            <Card key={topic.id} className="border border-slate-200 overflow-hidden">
               {/* Topic Header - Always Visible */}
               <div 
                 className="p-6 cursor-pointer hover:bg-slate-50 transition-colors"
@@ -140,10 +118,7 @@ export default function KnowYourRights() {
               {/* Expanded Content */}
               {isExpanded && (
                 <CardContent className="pt-0 pb-6 px-6">
-                  <div 
-                    className="border-t border-slate-200 pt-6"
-                    ref={(el) => { contentRefs.current[topic.id] = el; }}
-                  >
+                  <div className="border-t border-slate-200 pt-6">
                     {/* Detailed Explanation */}
                     <div className="mb-6">
                       <h4 className="text-lg font-medium text-slate-900 mb-3">What You Need to Know</h4>
