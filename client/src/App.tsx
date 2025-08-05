@@ -10,6 +10,7 @@ import Home from "@/pages/home";
 import KnowYourRights from "@/pages/know-your-rights";
 import LegalChecker from "@/pages/legal-checker";
 import GetHelp from "@/pages/get-help";
+import About from "@/pages/about";
 
 function Router() {
   return (
@@ -18,6 +19,7 @@ function Router() {
       <Route path="/rights" component={KnowYourRights} />
       <Route path="/checker" component={LegalChecker} />
       <Route path="/help" component={GetHelp} />
+      <Route path="/about" component={About} />
       <Route component={NotFound} />
     </Switch>
   );
