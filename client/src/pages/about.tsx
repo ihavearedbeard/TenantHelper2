@@ -6,8 +6,14 @@ export default function About() {
         
         <div className="prose prose-slate max-w-none">
           <p className="text-lg text-slate-600 mb-6">
-            Tenant Helper is a comprehensive web application designed to empower renters with knowledge, 
-            tools, and resources to understand their rights and navigate housing challenges.
+            Tenant Helper was created to support renters who are facing eviction, harassment, or unsafe housing — 
+            especially those who feel overwhelmed or alone in the process. We know how hard it is to navigate 
+            confusing legal systems, especially when landlords use fear, pressure, or illegal tactics to push 
+            people out of their homes.
+          </p>
+          <p className="text-lg text-slate-600 mb-6">
+            Many tenants don't know their rights. And even when they do, it's not always clear where to turn 
+            for help. We're here to change that.
           </p>
           
           <h2 className="text-2xl font-semibold text-slate-900 mb-4">Built from Experience</h2>
@@ -28,18 +34,25 @@ export default function About() {
           
           <h2 className="text-2xl font-semibold text-slate-900 mb-4">Our Mission</h2>
           <p className="text-slate-600 mb-6">
-            We believe every tenant deserves to know their rights and have access to support when facing 
-            housing issues. Our platform provides free, accessible resources to help tenants identify 
-            potentially illegal landlord practices and connect with assistance when needed.
+            Our mission is to connect renters with clear, local information about their rights and make it 
+            easier to take action. Whether that means filing a complaint, contacting a legal aid organization, 
+            or just understanding if what's happening to you is legal, we want you to feel empowered, not helpless.
           </p>
           
-          <h2 className="text-2xl font-semibold text-slate-900 mb-4">What We Offer</h2>
+          <h2 className="text-2xl font-semibold text-slate-900 mb-4">Who We Work With</h2>
+          <p className="text-slate-600 mb-4">
+            We're not doing this alone. Tenant Helper works in partnership with:
+          </p>
           <ul className="list-disc pl-6 text-slate-600 space-y-2 mb-6">
-            <li>Educational resources about tenant rights and responsibilities</li>
-            <li>Interactive tools to assess potentially illegal landlord practices</li>
-            <li>Directory of legal aid organizations and tenant support groups</li>
-            <li>Location-specific information for major cities</li>
+            <li>Tenant rights organizations</li>
+            <li>Legal aid nonprofits</li>
+            <li>Pro bono attorneys</li>
+            <li>City agencies</li>
+            <li>Community advocates</li>
           </ul>
+          <p className="text-slate-600 mb-6">
+            Together, we're building a support system that's easy to find — and easier to use.
+          </p>
           
           <h2 className="text-2xl font-semibold text-slate-900 mb-4">Legal Disclaimer</h2>
           <p className="text-slate-600 mb-4">
