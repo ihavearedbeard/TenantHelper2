@@ -74,21 +74,42 @@ export default function Home() {
         </Card>
       </div>
 
-      {/* Quick Stats */}
-      <Card className="border border-slate-200 p-6 mb-8">
-        <h3 className="text-lg font-semibold text-slate-900 mb-6 text-center">Why Tenant Rights Matter</h3>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="text-center">
-            <div className="text-3xl font-bold text-primary mb-2">36%</div>
-            <p className="text-slate-600 text-sm">of renters face illegal rent increases annually</p>
+      {/* Mission Statement */}
+      <Card className="border border-slate-200 p-8 mb-8">
+        <h3 className="text-2xl font-semibold text-slate-900 mb-4 text-center">Our Mission</h3>
+        <p className="text-lg text-slate-700 leading-relaxed text-center max-w-4xl mx-auto">
+          Tenant Helper is a support platform for renters — connecting people to legal information, tenant advocates, and community resources to protect their housing and fight back against displacement.
+        </p>
+      </Card>
+
+      {/* Call to Action for Organizations */}
+      <Card className="border border-primary bg-blue-50 p-8 mb-8">
+        <div className="text-center">
+          <h3 className="text-2xl font-semibold text-slate-900 mb-4">Help Us Build a Stronger Community</h3>
+          <p className="text-lg text-slate-700 mb-6 max-w-3xl mx-auto">
+            Are you a tenant rights organization, legal aid group, or housing advocate? We're looking for partners to help expand our resource directory and improve access to tenant protection services.
+          </p>
+          <div className="grid md:grid-cols-3 gap-6 mb-6 text-left">
+            <div className="bg-white p-4 rounded-lg border border-blue-200">
+              <h4 className="font-semibold text-slate-900 mb-2">Tenant Organizations</h4>
+              <p className="text-sm text-slate-600">Add your services to our directory and connect with more tenants who need support</p>
+            </div>
+            <div className="bg-white p-4 rounded-lg border border-blue-200">
+              <h4 className="font-semibold text-slate-900 mb-2">Legal Aid Groups</h4>
+              <p className="text-sm text-slate-600">Share resources and help us provide accurate legal information to renters</p>
+            </div>
+            <div className="bg-white p-4 rounded-lg border border-blue-200">
+              <h4 className="font-semibold text-slate-900 mb-2">Community Partners</h4>
+              <p className="text-sm text-slate-600">Help us identify gaps in services and improve our platform for tenants</p>
+            </div>
           </div>
-          <div className="text-center">
-            <div className="text-3xl font-bold text-secondary mb-2">$2.4B</div>
-            <p className="text-slate-600 text-sm">in wrongfully withheld security deposits</p>
-          </div>
-          <div className="text-center">
-            <div className="text-3xl font-bold text-warning mb-2">78%</div>
-            <p className="text-slate-600 text-sm">of tenants don't know their basic rights</p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <Button className="bg-primary hover:bg-blue-700 text-white">
+              Join Our Network <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+            <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white">
+              Contact Us
+            </Button>
           </div>
         </div>
       </Card>
