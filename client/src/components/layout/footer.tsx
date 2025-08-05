@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { Home } from "lucide-react";
+import { scrollToTop } from "@/hooks/use-scroll-to-top";
 
 export default function Footer() {
   return (
@@ -20,9 +21,9 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold mb-3">Quick Links</h4>
             <ul className="space-y-2 text-sm text-slate-300">
-              <li><Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
-              <li><Link href="/contact" className="hover:text-white transition-colors">Contact Us</Link></li>
-              <li><Link href="/about" className="hover:text-white transition-colors">About</Link></li>
+              <li><Link href="/privacy" onClick={scrollToTop} className="hover:text-white transition-colors">Privacy Policy</Link></li>
+              <li><Link href="/contact" onClick={scrollToTop} className="hover:text-white transition-colors">Contact Us</Link></li>
+              <li><Link href="/about" onClick={scrollToTop} className="hover:text-white transition-colors">About</Link></li>
             </ul>
           </div>
           <div>

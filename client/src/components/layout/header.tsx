@@ -4,6 +4,7 @@ import { Home, Scale, HelpCircle, Phone, Menu, MapPin, ChevronDown } from "lucid
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { scrollToTop } from "@/hooks/use-scroll-to-top";
 
 const navigation = [
   { name: "Home", href: "/", icon: Home },
@@ -34,7 +35,7 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20 py-3">
           {/* Logo/Brand */}
-          <Link href="/" className="flex items-center space-x-3 flex-shrink-0">
+          <Link href="/" onClick={scrollToTop} className="flex items-center space-x-3 flex-shrink-0">
             <div className="bg-primary text-white p-2.5 rounded-lg">
               <Home className="h-6 w-6" />
             </div>
@@ -52,6 +53,7 @@ export default function Header() {
                 <Link
                   key={item.name}
                   href={item.href}
+                  onClick={scrollToTop}
                   className={`font-medium transition-colors py-2 ${
                     isActive(item.href)
                       ? "text-primary border-b-2 border-primary"
@@ -96,6 +98,7 @@ export default function Header() {
               <Link
                 key={item.name}
                 href={item.href}
+                onClick={scrollToTop}
                 className={`font-medium transition-colors text-sm ${
                   isActive(item.href)
                     ? "text-primary"
@@ -156,7 +159,10 @@ export default function Header() {
                     <Link
                       key={item.name}
                       href={item.href}
-                      onClick={() => setMobileMenuOpen(false)}
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        scrollToTop();
+                      }}
                       className={`flex items-center space-x-3 p-3 rounded-lg transition-colors ${
                         isActive(item.href)
                           ? "text-primary bg-blue-50"
