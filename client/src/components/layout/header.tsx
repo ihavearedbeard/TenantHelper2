@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Home, Scale, HelpCircle, Phone, Menu, MapPin, ChevronDown, Info } from "lucide-react";
+import { Home, Scale, HelpCircle, Phone, Menu, MapPin, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -10,7 +10,6 @@ const navigation = [
   { name: "Know Your Rights", href: "/rights", icon: Scale },
   { name: "Is This Legal?", href: "/checker", icon: HelpCircle },
   { name: "Get Help Now", href: "/help", icon: Phone },
-  { name: "About", href: "/about", icon: Info },
 ];
 
 const locations = [
