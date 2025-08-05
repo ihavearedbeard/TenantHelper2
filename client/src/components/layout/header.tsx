@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Home, Scale, HelpCircle, Phone, Menu, X } from "lucide-react";
+import { Home, Scale, HelpCircle, Phone, Menu, MapPin, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const navigation = [
   { name: "Home", href: "/", icon: Home },
@@ -11,9 +12,17 @@ const navigation = [
   { name: "Get Help Now", href: "/help", icon: Phone },
 ];
 
+const locations = [
+  { value: "los-angeles", name: "Los Angeles", available: true },
+  { value: "boston", name: "Boston", available: false },
+  { value: "new-york", name: "New York", available: false },
+  { value: "san-francisco", name: "San Francisco", available: false },
+];
+
 export default function Header() {
   const [location] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [selectedLocation, setSelectedLocation] = useState("los-angeles");
 
   const isActive = (href: string) => {
     if (href === "/") return location === "/";
@@ -35,22 +44,52 @@ export default function Header() {
             </div>
           </Link>
           
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex space-x-8">
-            {navigation.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className={`font-medium transition-colors ${
-                  isActive(item.href)
-                    ? "text-primary border-b-2 border-primary"
-                    : "text-slate-600 hover:text-primary"
-                }`}
-              >
-                {item.name}
-              </Link>
-            ))}
-          </nav>
+          {/* Location Picker & Navigation */}
+          <div className="hidden md:flex items-center space-x-6">
+            {/* Location Picker */}
+            <div className="flex items-center">
+              <MapPin className="h-4 w-4 text-slate-400 mr-2" />
+              <Select value={selectedLocation} onValueChange={setSelectedLocation}>
+                <SelectTrigger className="w-[140px] border-none shadow-none focus:ring-0 text-sm">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {locations.map((loc) => (
+                    <SelectItem 
+                      key={loc.value} 
+                      value={loc.value}
+                      disabled={!loc.available}
+                      className={!loc.available ? "opacity-50" : ""}
+                    >
+                      <div className="flex items-center justify-between w-full">
+                        <span>{loc.name}</span>
+                        {!loc.available && (
+                          <span className="text-xs text-slate-400 ml-2">Coming Soon</span>
+                        )}
+                      </div>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            
+            {/* Navigation */}
+            <nav className="flex space-x-8">
+              {navigation.map((item) => (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  className={`font-medium transition-colors ${
+                    isActive(item.href)
+                      ? "text-primary border-b-2 border-primary"
+                      : "text-slate-600 hover:text-primary"
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              ))}
+            </nav>
+          </div>
           
           {/* Mobile Menu Button */}
           <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
@@ -60,7 +99,37 @@ export default function Header() {
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-[300px] sm:w-[400px]">
-              <nav className="flex flex-col space-y-4 mt-6">
+              {/* Mobile Location Picker */}
+              <div className="mb-6 mt-6">
+                <label className="block text-sm font-medium text-slate-700 mb-2">Location</label>
+                <div className="flex items-center">
+                  <MapPin className="h-4 w-4 text-slate-400 mr-2" />
+                  <Select value={selectedLocation} onValueChange={setSelectedLocation}>
+                    <SelectTrigger className="w-full">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {locations.map((loc) => (
+                        <SelectItem 
+                          key={loc.value} 
+                          value={loc.value}
+                          disabled={!loc.available}
+                          className={!loc.available ? "opacity-50" : ""}
+                        >
+                          <div className="flex items-center justify-between w-full">
+                            <span>{loc.name}</span>
+                            {!loc.available && (
+                              <span className="text-xs text-slate-400 ml-2">Coming Soon</span>
+                            )}
+                          </div>
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+              
+              <nav className="flex flex-col space-y-4">
                 {navigation.map((item) => {
                   const Icon = item.icon;
                   return (
