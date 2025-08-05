@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -38,6 +38,7 @@ export default function LegalChecker() {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [showResults, setShowResults] = useState(false);
   const [hasRedFlags, setHasRedFlags] = useState(false);
+  const resultsRef = useRef<HTMLDivElement>(null);
 
   const handleAnswerChange = (questionId: string, value: string) => {
     setAnswers(prev => ({
@@ -62,9 +63,19 @@ export default function LegalChecker() {
 
     setHasRedFlags(redFlagsDetected);
     setShowResults(true);
+    
+    // Scroll to results after a brief delay
+    setTimeout(() => {
+      resultsRef.current?.scrollIntoView({ 
+        behavior: 'smooth', 
+        block: 'start',
+        inline: 'nearest'
+      });
+    }, 100);
   };
 
   const allQuestionsAnswered = legalQuestions.every(q => answers[q.id]);
+  const progressPercentage = Math.round((Object.keys(answers).length / legalQuestions.length) * 100);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -74,6 +85,22 @@ export default function LegalChecker() {
           Answer these 5 questions to help determine if your landlord may be acting illegally. This tool provides general guidance only and is not legal advice.
         </p>
       </div>
+
+      {/* Progress Indicator */}
+      {Object.keys(answers).length > 0 && (
+        <div className="mb-6">
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-sm font-medium text-slate-700">Progress</span>
+            <span className="text-sm text-slate-500">{Object.keys(answers).length} of {legalQuestions.length} questions</span>
+          </div>
+          <div className="w-full bg-slate-200 rounded-full h-2">
+            <div 
+              className="bg-primary h-2 rounded-full transition-all duration-300 ease-out"
+              style={{ width: `${progressPercentage}%` }}
+            ></div>
+          </div>
+        </div>
+      )}
 
       {/* Legal Questions Form */}
       <Card className="border border-slate-200 p-6 mb-8">
@@ -117,7 +144,9 @@ export default function LegalChecker() {
 
       {/* Results Section */}
       {showResults && (
-        <div className={`rounded-xl p-6 mb-6 ${
+        <div 
+          ref={resultsRef}
+          className={`rounded-xl p-6 mb-6 ${
           hasRedFlags 
             ? "bg-red-50 border border-red-200" 
             : "bg-blue-50 border border-blue-200"

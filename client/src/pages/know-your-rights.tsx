@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { DollarSign, UserX, Scale, Wrench, ChevronDown, ChevronUp, AlertTriangle, ExternalLink, FileText } from "lucide-react";
@@ -70,9 +70,25 @@ const rightsTopics = [
 
 export default function KnowYourRights() {
   const [expandedTopic, setExpandedTopic] = useState<string | null>(null);
+  const topicRefs = useRef<{ [key: string]: HTMLDivElement | null }>({});
 
   const toggleTopic = (topicId: string) => {
-    setExpandedTopic(expandedTopic === topicId ? null : topicId);
+    const isCurrentlyExpanded = expandedTopic === topicId;
+    setExpandedTopic(isCurrentlyExpanded ? null : topicId);
+    
+    // Scroll to the topic header after a brief delay to allow expansion animation
+    if (!isCurrentlyExpanded) {
+      setTimeout(() => {
+        const topicElement = topicRefs.current[topicId];
+        if (topicElement) {
+          topicElement.scrollIntoView({ 
+            behavior: 'smooth', 
+            block: 'start',
+            inline: 'nearest'
+          });
+        }
+      }, 100);
+    }
   };
 
   return (
@@ -91,7 +107,11 @@ export default function KnowYourRights() {
           const isExpanded = expandedTopic === topic.id;
           
           return (
-            <Card key={topic.id} className="border border-slate-200 overflow-hidden">
+            <Card 
+              key={topic.id} 
+              className="border border-slate-200 overflow-hidden"
+              ref={(el) => { topicRefs.current[topic.id] = el; }}
+            >
               {/* Topic Header - Always Visible */}
               <div 
                 className="p-6 cursor-pointer hover:bg-slate-50 transition-colors"

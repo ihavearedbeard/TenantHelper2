@@ -233,7 +233,7 @@ export default function GetHelp() {
           <Filter className="text-primary mr-2 h-5 w-5" />
           <h3 className="text-lg font-semibold text-slate-900">Filter Resources</h3>
         </div>
-        <div className="grid md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-2">ZIP Code</label>
             <Select value={selectedZipCode} onValueChange={setSelectedZipCode}>
@@ -312,7 +312,7 @@ export default function GetHelp() {
                 </div>
               </div>
               
-              <div className="grid md:grid-cols-2 gap-4 mb-4">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
                 <div>
                   <h5 className="font-medium text-slate-900 mb-2">Contact Information</h5>
                   <div className="space-y-2 text-sm">
@@ -352,20 +352,20 @@ export default function GetHelp() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-3">
-                <Button asChild size="sm" className="bg-primary hover:bg-blue-700 text-white">
+              <div className="flex flex-col sm:flex-row gap-3">
+                <Button asChild size="sm" className="bg-primary hover:bg-blue-700 text-white flex-1 sm:flex-none">
                   <a href={`tel:${resource.phone.replace(/[^\d]/g, '')}`}>
                     <Phone className="mr-2 h-4 w-4" />
                     Call Now
                   </a>
                 </Button>
-                <Button asChild size="sm" variant="outline" className="border-secondary text-secondary hover:bg-secondary hover:text-white">
+                <Button asChild size="sm" variant="outline" className="border-secondary text-secondary hover:bg-secondary hover:text-white flex-1 sm:flex-none">
                   <a href={`mailto:${resource.email}`}>
                     <Mail className="mr-2 h-4 w-4" />
                     Send Email
                   </a>
                 </Button>
-                <Button asChild size="sm" variant="outline">
+                <Button asChild size="sm" variant="outline" className="flex-1 sm:flex-none">
                   <a href={resource.website} target="_blank" rel="noopener noreferrer">
                     <Globe className="mr-2 h-4 w-4" />
                     Visit Website
