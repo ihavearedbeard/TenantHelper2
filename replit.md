@@ -4,6 +4,14 @@ This is a **Tenant Helper** web application designed to help tenants understand 
 
 The app features multiple sections including tenant rights education, a legal practice checker tool, and a help directory for finding tenant assistance organizations and legal aid.
 
+## Recent Updates (January 2025)
+- Standardized tagline to "Know Your Rights. Get Support" across header and home page
+- Added location picker functionality with Los Angeles active and other cities as "Coming Soon"
+- Redesigned header layout for improved visual presence and mobile responsiveness
+- Updated footer with 2025 copyright and created functional About, Privacy, and Contact pages
+- Added scroll-to-top functionality for all navigation and footer links
+- Enhanced About page with personal story and partnership focus, emphasizing support for overwhelmed renters
+
 # User Preferences
 
 Preferred communication style: Simple, everyday language.
