@@ -3,159 +3,184 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
-import { AlertTriangle, Search } from "lucide-react";
+import { AlertTriangle, Search, CheckCircle, Phone, Scale, ExternalLink } from "lucide-react";
 import { Link } from "wouter";
 
-const issueTypes = [
-  { value: "rent-increase", label: "Unexpected rent increase" },
-  { value: "deposit-issues", label: "Security deposit problems" },
-  { value: "entry-issues", label: "Landlord entering without permission" },
-  { value: "repair-issues", label: "Repairs not being made" },
-  { value: "eviction-issues", label: "Eviction threats or procedures" },
-  { value: "other", label: "Other issue" }
-];
-
-const noticeOptions = [
-  { value: "no-notice", label: "No notice or less than 30 days" },
-  { value: "30-days", label: "30 days notice" },
-  { value: "60-days", label: "60+ days notice" }
-];
-
-const moveoutOptions = [
-  { value: "recent", label: "Less than 30 days ago" },
-  { value: "30-60-days", label: "30-60 days ago" },
-  { value: "over-60-days", label: "More than 60 days ago" }
+const legalQuestions = [
+  {
+    id: "rent-notice",
+    question: "Did your landlord raise your rent without giving you at least 30 days notice?",
+    redFlag: "yes"
+  },
+  {
+    id: "entry-permission",
+    question: "Has your landlord entered your apartment without permission or proper notice?",
+    redFlag: "yes"
+  },
+  {
+    id: "utility-shutoff",
+    question: "Has your landlord shut off utilities (water, gas, electricity) to force you out?",
+    redFlag: "yes"
+  },
+  {
+    id: "repair-refusal",
+    question: "Has your landlord refused to make necessary repairs that affect health and safety?",
+    redFlag: "yes"
+  },
+  {
+    id: "harassment-behavior",
+    question: "Has your landlord threatened you, changed locks, or tried to force you to move?",
+    redFlag: "yes"
+  }
 ];
 
 export default function LegalChecker() {
-  const [issueType, setIssueType] = useState("");
-  const [noticeType, setNoticeType] = useState("");
-  const [moveoutTime, setMoveoutTime] = useState("");
+  const [answers, setAnswers] = useState<Record<string, string>>({});
   const [showResults, setShowResults] = useState(false);
-  const [resultMessage, setResultMessage] = useState("");
+  const [hasRedFlags, setHasRedFlags] = useState(false);
+
+  const handleAnswerChange = (questionId: string, value: string) => {
+    setAnswers(prev => ({
+      ...prev,
+      [questionId]: value
+    }));
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
-    let message = "";
-
-    if (issueType === "rent-increase") {
-      if (noticeType === "no-notice") {
-        message = "Rent increases typically require 30-60 days notice depending on your state. An increase without proper notice may be illegal. Contact a tenant rights organization for help.";
-      } else if (noticeType === "30-days") {
-        message = "While 30 days notice is standard, check your state laws as some require 60+ days for certain increases. The amount of increase may also be regulated.";
-      } else {
-        message = "Proper notice appears to have been given, but check if your area has rent control or limits on increase amounts.";
-      }
-    } else if (issueType === "deposit-issues") {
-      if (moveoutTime === "over-60-days") {
-        message = "Most states require security deposits to be returned within 30 days. Your landlord may be violating the law by not returning your deposit.";
-      } else {
-        message = "Check your state's specific timeframe for deposit returns. Keep records of all communications with your landlord.";
-      }
-    } else {
-      message = "Your situation may involve illegal landlord practices. Consider contacting a tenant rights organization for guidance specific to your issue.";
+    // Check if all questions are answered
+    const allAnswered = legalQuestions.every(q => answers[q.id]);
+    if (!allAnswered) {
+      return;
     }
 
-    setResultMessage(message);
+    // Check for red flags
+    const redFlagsDetected = legalQuestions.some(q => 
+      answers[q.id] === q.redFlag
+    );
+
+    setHasRedFlags(redFlagsDetected);
     setShowResults(true);
   };
 
-  const showFollowUp = issueType === "rent-increase" || issueType === "deposit-issues";
+  const allQuestionsAnswered = legalQuestions.every(q => answers[q.id]);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="mb-8">
         <h2 className="text-3xl font-bold text-slate-900 mb-4">Is This Legal?</h2>
         <p className="text-lg text-slate-600 max-w-3xl">
-          Answer a few questions to get guidance on whether your landlord's actions might be illegal. This tool provides general guidance only and is not legal advice.
+          Answer these 5 questions to help determine if your landlord may be acting illegally. This tool provides general guidance only and is not legal advice.
         </p>
       </div>
 
-      {/* Checker Tool */}
+      {/* Legal Questions Form */}
       <Card className="border border-slate-200 p-6 mb-8">
-        <form onSubmit={handleSubmit} className="space-y-6">
-          {/* Question 1 */}
-          <div>
-            <Label className="text-lg font-medium text-slate-900 mb-3 block">
-              What type of issue are you experiencing?
-            </Label>
-            <RadioGroup value={issueType} onValueChange={setIssueType}>
-              {issueTypes.map((option) => (
-                <div key={option.value} className="flex items-center space-x-2">
-                  <RadioGroupItem value={option.value} id={option.value} />
-                  <Label htmlFor={option.value} className="text-slate-700">{option.label}</Label>
+        <form onSubmit={handleSubmit} className="space-y-8">
+          {legalQuestions.map((question, index) => (
+            <div key={question.id} className="space-y-3">
+              <Label className="text-lg font-medium text-slate-900 block">
+                {index + 1}. {question.question}
+              </Label>
+              <RadioGroup 
+                value={answers[question.id] || ""} 
+                onValueChange={(value) => handleAnswerChange(question.id, value)}
+              >
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="yes" id={`${question.id}-yes`} />
+                  <Label htmlFor={`${question.id}-yes`} className="text-slate-700">Yes</Label>
                 </div>
-              ))}
-            </RadioGroup>
-          </div>
-
-          {/* Follow-up Questions */}
-          {showFollowUp && (
-            <div>
-              {issueType === "rent-increase" && (
-                <div>
-                  <Label className="text-lg font-medium text-slate-900 mb-3 block">
-                    How much notice did you receive?
-                  </Label>
-                  <RadioGroup value={noticeType} onValueChange={setNoticeType}>
-                    {noticeOptions.map((option) => (
-                      <div key={option.value} className="flex items-center space-x-2">
-                        <RadioGroupItem value={option.value} id={option.value} />
-                        <Label htmlFor={option.value} className="text-slate-700">{option.label}</Label>
-                      </div>
-                    ))}
-                  </RadioGroup>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="no" id={`${question.id}-no`} />
+                  <Label htmlFor={`${question.id}-no`} className="text-slate-700">No</Label>
                 </div>
-              )}
-
-              {issueType === "deposit-issues" && (
-                <div>
-                  <Label className="text-lg font-medium text-slate-900 mb-3 block">
-                    When did you move out?
-                  </Label>
-                  <RadioGroup value={moveoutTime} onValueChange={setMoveoutTime}>
-                    {moveoutOptions.map((option) => (
-                      <div key={option.value} className="flex items-center space-x-2">
-                        <RadioGroupItem value={option.value} id={option.value} />
-                        <Label htmlFor={option.value} className="text-slate-700">{option.label}</Label>
-                      </div>
-                    ))}
-                  </RadioGroup>
-                </div>
-              )}
+              </RadioGroup>
             </div>
-          )}
+          ))}
 
           {/* Submit Button */}
           <Button 
             type="submit" 
             className="bg-secondary hover:bg-green-700 text-white"
-            disabled={!issueType}
+            disabled={!allQuestionsAnswered}
           >
-            Check Legality <Search className="ml-2 h-4 w-4" />
+            Analyze My Situation <Search className="ml-2 h-4 w-4" />
           </Button>
         </form>
       </Card>
 
       {/* Results Section */}
       {showResults && (
-        <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-6 mb-6">
+        <div className={`rounded-xl p-6 mb-6 ${
+          hasRedFlags 
+            ? "bg-red-50 border border-red-200" 
+            : "bg-blue-50 border border-blue-200"
+        }`}>
           <div className="flex items-start">
-            <div className="bg-yellow-100 p-2 rounded-lg mr-4 mt-1">
-              <AlertTriangle className="text-warning h-5 w-5" />
+            <div className={`p-2 rounded-lg mr-4 mt-1 ${
+              hasRedFlags 
+                ? "bg-red-100" 
+                : "bg-blue-100"
+            }`}>
+              {hasRedFlags ? (
+                <AlertTriangle className="text-accent h-5 w-5" />
+              ) : (
+                <CheckCircle className="text-primary h-5 w-5" />
+              )}
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-slate-900 mb-2">This May Be Illegal</h3>
-              <p className="text-slate-700 mb-4">{resultMessage}</p>
-              <div className="space-x-4">
-                <Button asChild className="bg-accent hover:bg-red-700 text-white">
-                  <Link href="/help">Get Help Now</Link>
-                </Button>
-                <Button asChild variant="outline">
-                  <Link href="/rights">Learn More About Rights</Link>
-                </Button>
-              </div>
+              {hasRedFlags ? (
+                <>
+                  <h3 className="text-lg font-semibold text-slate-900 mb-2">
+                    You may be experiencing illegal behavior. Here are your options:
+                  </h3>
+                  <p className="text-slate-700 mb-4">
+                    Based on your answers, some of your landlord's actions may violate tenant protection laws. You have rights and options for getting help.
+                  </p>
+                  <div className="flex flex-wrap gap-3">
+                    <Button asChild className="bg-accent hover:bg-red-700 text-white">
+                      <Link href="/help">
+                        <Phone className="mr-2 h-4 w-4" />
+                        Get Emergency Help
+                      </Link>
+                    </Button>
+                    <Button asChild className="bg-primary hover:bg-blue-700 text-white">
+                      <Link href="/rights">
+                        <Scale className="mr-2 h-4 w-4" />
+                        Know Your Rights
+                      </Link>
+                    </Button>
+                    <Button asChild variant="outline" className="border-secondary text-secondary hover:bg-secondary hover:text-white">
+                      <a href="tel:311">
+                        <Phone className="mr-2 h-4 w-4" />
+                        Call 311 to Report
+                      </a>
+                    </Button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <h3 className="text-lg font-semibold text-slate-900 mb-2">
+                    Your situation may not be illegal, but you can still get support
+                  </h3>
+                  <p className="text-slate-700 mb-4">
+                    While your situation might not involve illegal activities, you still have rights as a tenant and can access resources for support and guidance.
+                  </p>
+                  <div className="flex flex-wrap gap-3">
+                    <Button asChild className="bg-primary hover:bg-blue-700 text-white">
+                      <Link href="/help">
+                        Find Support Resources
+                      </Link>
+                    </Button>
+                    <Button asChild variant="outline">
+                      <Link href="/rights">
+                        Learn About Your Rights
+                      </Link>
+                    </Button>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </div>
