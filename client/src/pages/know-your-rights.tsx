@@ -27,7 +27,8 @@ const rightsTopics = [
     iconColor: "text-accent",
     description: "Landlord harassment is illegal in Los Angeles. Tenants have the right to peaceful enjoyment of their homes without intimidation.",
     explanation: "Harassment includes shutting off utilities, changing locks, entering without proper notice, threatening eviction without cause, refusing to make repairs, or creating excessive noise. In Los Angeles, landlords cannot retaliate against tenants who exercise their rights, report code violations, or join tenant organizations. The city has strong anti-harassment laws with penalties up to $10,000 per violation.",
-    whatToDo: "Document all harassment incidents with dates, times, and witnesses. Take photos or videos when possible. Report harassment to LAHD immediately by filing a complaint at housing.lacity.gov/residents/file-a-complaint. You may be entitled to damages and the landlord could face criminal charges. Contact a tenant rights attorney if harassment continues.",
+    whatToDo: "Document all harassment incidents with dates, times, and witnesses. Take photos or videos when possible. Report harassment to LAHD immediately by filing a complaint online. You may be entitled to damages and the landlord could face criminal charges. Contact a tenant rights attorney if harassment continues.",
+    complaintLink: "https://housing.lacity.gov/residents/file-a-complaint",
     resources: [
       "LAHD Anti-Harassment Unit: (866) 557-7368",
       "Emergency harassment hotline: 311",
@@ -57,7 +58,8 @@ const rightsTopics = [
     iconColor: "text-secondary",
     description: "Landlords must maintain rental properties in habitable condition and make necessary repairs promptly.",
     explanation: "In Los Angeles, rental units must have working plumbing, heating, electrical systems, and be free from pest infestations. Landlords must respond to repair requests within reasonable time - emergency repairs (no heat, major leaks) within 24 hours, other repairs within 30 days. The city's Rental Housing Inspection Program requires annual inspections for many properties. Tenants cannot be charged for normal wear and tear.",
-    whatToDo: "Always request repairs in writing (email, text, or letter) and keep copies. Give reasonable time for repairs, then file complaints with LAHD at housing.lacity.gov/residents/file-a-complaint if ignored. For emergency health/safety issues, call 311 immediately. You may be able to withhold rent or make repairs yourself and deduct costs in severe cases - but get legal advice first.",
+    whatToDo: "Always request repairs in writing (email, text, or letter) and keep copies. Give reasonable time for repairs, then file complaints with LAHD online if ignored. For emergency health/safety issues, call 311 immediately. You may be able to withhold rent or make repairs yourself and deduct costs in severe cases - but get legal advice first.",
+    complaintLink: "https://housing.lacity.gov/residents/file-a-complaint",
     resources: [
       "LAHD Code Enforcement: 311 or (888) 482-7200",
       "Online complaint portal: lahd.lacity.org",
@@ -132,6 +134,20 @@ export default function KnowYourRights() {
                         <h4 className="text-lg font-medium text-slate-900">What to Do If This Happens</h4>
                       </div>
                       <p className="text-slate-700 leading-relaxed">{topic.whatToDo}</p>
+                      {topic.complaintLink && (
+                        <div className="mt-3 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                          <p className="text-sm text-slate-700 mb-2">File a complaint with LA Housing Department:</p>
+                          <a 
+                            href={topic.complaintLink} 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center text-primary hover:text-blue-700 font-medium text-sm"
+                          >
+                            housing.lacity.gov/residents/file-a-complaint
+                            <ExternalLink className="ml-1 h-3 w-3" />
+                          </a>
+                        </div>
+                      )}
                     </div>
 
                     {/* Resources Section */}
