@@ -40,7 +40,7 @@ export default function Header() {
             </div>
             <div>
               <h1 className="text-xl font-bold text-slate-900">Tenant Helper</h1>
-              <p className="text-xs text-slate-600 hidden sm:block">Know Your Rights • Get Help</p>
+              <p className="text-xs text-slate-600 hidden sm:block">Know Your Rights. Get Support</p>
             </div>
           </Link>
           
