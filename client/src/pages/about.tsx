@@ -10,6 +10,22 @@ export default function About() {
             tools, and resources to understand their rights and navigate housing challenges.
           </p>
           
+          <h2 className="text-2xl font-semibold text-slate-900 mb-4">Built from Experience</h2>
+          <p className="text-slate-600 mb-4">
+            Inspiration for Tenant Helper came from my real-life experience of being forced out of a 
+            rent-controlled duplex in Los Angeles. My landlord used intimidation and illegal tactics, 
+            and ultimately, a legal loophole, to force me and my family out of our home of 8 years. 
+            The experience was stressful, confusing, and time consuming.
+          </p>
+          <p className="text-slate-600 mb-4">
+            That experience stuck with me. If I had that much trouble, I knew countless others were 
+            facing the same, or worse, with even fewer resources.
+          </p>
+          <p className="text-slate-600 mb-6">
+            This app is for every renter who's ever felt powerless, alone, or unsure of what to do next. 
+            You're not alone. Tenant Helper is here to guide you.
+          </p>
+          
           <h2 className="text-2xl font-semibold text-slate-900 mb-4">Our Mission</h2>
           <p className="text-slate-600 mb-6">
             We believe every tenant deserves to know their rights and have access to support when facing 
