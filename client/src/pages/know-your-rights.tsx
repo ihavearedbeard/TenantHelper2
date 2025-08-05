@@ -1,104 +1,183 @@
+import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { DollarSign, Shield, Home, ShieldQuestion, ExternalLink, CheckCircle } from "lucide-react";
+import { DollarSign, UserX, Scale, Wrench, ChevronDown, ChevronUp, AlertTriangle, ExternalLink, FileText } from "lucide-react";
 
-const rightsCategories = [
+const rightsTopics = [
   {
-    title: "Rent & Payment Rights",
+    id: "rent-control",
+    title: "Rent Control",
     icon: DollarSign,
     bgColor: "bg-blue-100",
     iconColor: "text-primary",
-    rights: [
-      "Rent cannot be increased without proper notice (usually 30-60 days)",
-      "Late fees must be reasonable and specified in lease",
-      "You have the right to pay rent in the method specified in lease",
-      "Receipts must be provided for cash payments"
+    description: "Los Angeles has rent control laws that protect tenants from excessive rent increases and provide stability in housing costs.",
+    explanation: "In Los Angeles, rent-controlled apartments (built before October 1978) can only have rent increased by a maximum of 3% per year. Landlords must give 30 days notice for increases under 10%, and 60 days notice for increases of 10% or more. Additionally, many newer apartments built after 1978 are subject to the Tenant Protection Act, which limits annual rent increases to 5% plus inflation, capped at 10%.",
+    whatToDo: "If your rent increase exceeds legal limits, you can file a complaint with the Los Angeles Housing Department (LAHD). Document everything - keep copies of notices, lease agreements, and payment records. You may be entitled to refunds of illegal rent increases.",
+    resources: [
+      "LA Housing Department Rent Stabilization Division: (866) 557-7368",
+      "File a complaint online at housing.lacity.org",
+      "Tenant Rights Handbook (Spanish available)"
     ]
   },
   {
-    title: "Security Deposit Rights",
-    icon: Shield,
-    bgColor: "bg-green-100",
-    iconColor: "text-secondary",
-    rights: [
-      "Deposits must be returned within 14-30 days (varies by state)",
-      "Itemized list required for any deductions",
-      "Normal wear and tear cannot be deducted",
-      "Interest may be required on deposits (check local laws)"
+    id: "harassment",
+    title: "Harassment",
+    icon: UserX,
+    bgColor: "bg-red-100",
+    iconColor: "text-accent",
+    description: "Landlord harassment is illegal in Los Angeles. Tenants have the right to peaceful enjoyment of their homes without intimidation.",
+    explanation: "Harassment includes shutting off utilities, changing locks, entering without proper notice, threatening eviction without cause, refusing to make repairs, or creating excessive noise. In Los Angeles, landlords cannot retaliate against tenants who exercise their rights, report code violations, or join tenant organizations. The city has strong anti-harassment laws with penalties up to $10,000 per violation.",
+    whatToDo: "Document all harassment incidents with dates, times, and witnesses. Take photos or videos when possible. Report harassment to LAHD immediately. You may be entitled to damages and the landlord could face criminal charges. Contact a tenant rights attorney if harassment continues.",
+    resources: [
+      "LAHD Anti-Harassment Unit: (866) 557-7368",
+      "Emergency harassment hotline: 311",
+      "Legal Aid Foundation: (800) 399-4529"
     ]
   },
   {
-    title: "Habitability Rights",
-    icon: Home,
+    id: "eviction",
+    title: "Eviction Process",
+    icon: Scale,
     bgColor: "bg-yellow-100",
     iconColor: "text-warning",
-    rights: [
-      "Working plumbing, heating, and electrical systems",
-      "Protection from pests and infestations",
-      "Adequate locks and security measures",
-      "Prompt repairs for essential services"
+    description: "California has strict rules about when and how landlords can evict tenants. Know your rights in the eviction process.",
+    explanation: "In Los Angeles, landlords can only evict for specific reasons: non-payment of rent, lease violations, or no-fault reasons like owner move-in or major renovations. For no-fault evictions, tenants are entitled to relocation assistance ($18,255-$25,000+ depending on bedroom count). Landlords must follow proper legal procedures - serve correct notices, wait required time periods, and file court papers. Illegal 'self-help' evictions (changing locks, shutting utilities) are criminal offenses.",
+    whatToDo: "Never ignore eviction notices - you typically have 5 days to respond. Contest improper evictions in court. Apply for emergency rental assistance if behind on rent. For no-fault evictions, demand relocation assistance in writing. Seek legal help immediately - free services are available for qualified tenants.",
+    resources: [
+      "Stay Housed LA: (213) 252-3040",
+      "LA Superior Court Self-Help Center",
+      "Emergency Rental Assistance: housing.lacity.org"
     ]
   },
   {
-    title: "Privacy Rights",
-    icon: ShieldQuestion,
-    bgColor: "bg-purple-100",
-    iconColor: "text-purple-600",
-    rights: [
-      "24-48 hour notice required for non-emergency entry",
-      "Entry only at reasonable hours (usually 8 AM - 6 PM)",
-      "Landlord cannot enter without notice except emergencies",
-      "Right to change locks with landlord permission"
+    id: "repairs",
+    title: "Repairs & Habitability",
+    icon: Wrench,
+    bgColor: "bg-green-100",
+    iconColor: "text-secondary",
+    description: "Landlords must maintain rental properties in habitable condition and make necessary repairs promptly.",
+    explanation: "In Los Angeles, rental units must have working plumbing, heating, electrical systems, and be free from pest infestations. Landlords must respond to repair requests within reasonable time - emergency repairs (no heat, major leaks) within 24 hours, other repairs within 30 days. The city's Rental Housing Inspection Program requires annual inspections for many properties. Tenants cannot be charged for normal wear and tear.",
+    whatToDo: "Always request repairs in writing (email, text, or letter) and keep copies. Give reasonable time for repairs, then file complaints with LAHD if ignored. For emergency health/safety issues, call 311 immediately. You may be able to withhold rent or make repairs yourself and deduct costs in severe cases - but get legal advice first.",
+    resources: [
+      "LAHD Code Enforcement: 311 or (888) 482-7200",
+      "Online complaint portal: lahd.lacity.org",
+      "Tenant habitability guide (multiple languages)"
     ]
   }
 ];
 
 export default function KnowYourRights() {
+  const [expandedTopic, setExpandedTopic] = useState<string | null>(null);
+
+  const toggleTopic = (topicId: string) => {
+    setExpandedTopic(expandedTopic === topicId ? null : topicId);
+  };
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="mb-8">
         <h2 className="text-3xl font-bold text-slate-900 mb-4">Know Your Rights</h2>
         <p className="text-lg text-slate-600 max-w-3xl">
-          Understanding your rights as a tenant is crucial for protecting yourself from illegal practices and ensuring fair treatment.
+          Learn about your tenant rights in Los Angeles. Click on each topic below to get detailed information and know what to do if these issues happen to you.
         </p>
       </div>
 
-      {/* Rights Categories */}
-      <div className="grid md:grid-cols-2 gap-6 mb-8">
-        {rightsCategories.map((category) => {
-          const Icon = category.icon;
+      {/* Rights Topic Cards */}
+      <div className="space-y-4 mb-8">
+        {rightsTopics.map((topic) => {
+          const Icon = topic.icon;
+          const isExpanded = expandedTopic === topic.id;
+          
           return (
-            <Card key={category.title} className="border border-slate-200">
-              <CardContent className="p-6">
-                <div className="flex items-center mb-4">
-                  <div className={`${category.bgColor} p-3 rounded-lg mr-4`}>
-                    <Icon className={`${category.iconColor} h-6 w-6`} />
+            <Card key={topic.id} className="border border-slate-200 overflow-hidden">
+              {/* Topic Header - Always Visible */}
+              <div 
+                className="p-6 cursor-pointer hover:bg-slate-50 transition-colors"
+                onClick={() => toggleTopic(topic.id)}
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center">
+                    <div className={`${topic.bgColor} p-3 rounded-lg mr-4`}>
+                      <Icon className={`${topic.iconColor} h-6 w-6`} />
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-semibold text-slate-900">{topic.title}</h3>
+                      <p className="text-slate-600 mt-1">{topic.description}</p>
+                    </div>
                   </div>
-                  <h3 className="text-xl font-semibold text-slate-900">{category.title}</h3>
+                  {isExpanded ? (
+                    <ChevronUp className="h-5 w-5 text-slate-400" />
+                  ) : (
+                    <ChevronDown className="h-5 w-5 text-slate-400" />
+                  )}
                 </div>
-                <ul className="space-y-3 text-slate-700">
-                  {category.rights.map((right, index) => (
-                    <li key={index} className="flex items-start">
-                      <CheckCircle className="text-secondary h-4 w-4 mt-1 mr-3 flex-shrink-0" />
-                      <span>{right}</span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
+              </div>
+
+              {/* Expanded Content */}
+              {isExpanded && (
+                <CardContent className="pt-0 pb-6 px-6">
+                  <div className="border-t border-slate-200 pt-6">
+                    {/* Detailed Explanation */}
+                    <div className="mb-6">
+                      <h4 className="text-lg font-medium text-slate-900 mb-3">What You Need to Know</h4>
+                      <p className="text-slate-700 leading-relaxed">{topic.explanation}</p>
+                    </div>
+
+                    {/* What to Do Section */}
+                    <div className="mb-6">
+                      <div className="flex items-center mb-3">
+                        <div className="bg-orange-100 p-2 rounded-lg mr-3">
+                          <AlertTriangle className="text-orange-600 h-5 w-5" />
+                        </div>
+                        <h4 className="text-lg font-medium text-slate-900">What to Do If This Happens</h4>
+                      </div>
+                      <p className="text-slate-700 leading-relaxed">{topic.whatToDo}</p>
+                    </div>
+
+                    {/* Resources Section */}
+                    <div className="mb-6">
+                      <h4 className="text-lg font-medium text-slate-900 mb-3">Resources & Forms</h4>
+                      <ul className="space-y-2">
+                        {topic.resources.map((resource, index) => (
+                          <li key={index} className="flex items-start">
+                            <FileText className="text-secondary h-4 w-4 mt-1 mr-3 flex-shrink-0" />
+                            <span className="text-slate-700">{resource}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Action Buttons */}
+                    <div className="flex flex-wrap gap-3">
+                      <Button className="bg-accent hover:bg-red-700 text-white">
+                        Get Help Now
+                      </Button>
+                      <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white">
+                        Download Forms <ExternalLink className="ml-2 h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              )}
             </Card>
           );
         })}
       </div>
 
-      {/* State-Specific Resources */}
+      {/* Important Notice */}
       <div className="bg-blue-50 border border-blue-200 rounded-xl p-6">
-        <h3 className="text-lg font-semibold text-slate-900 mb-4">Important Note</h3>
+        <h3 className="text-lg font-semibold text-slate-900 mb-4">Important Legal Notice</h3>
         <p className="text-slate-700 mb-4">
-          Tenant rights vary significantly by state and city. The information above provides general guidelines, but you should always check your local laws for specific requirements.
+          This information is specific to Los Angeles tenant laws and provides general guidance only. Laws can change and individual situations vary. For specific legal advice about your situation, consult with a qualified tenant rights attorney or legal aid organization.
         </p>
-        <Button className="bg-primary hover:bg-blue-700 text-white">
-          Find Local Resources <ExternalLink className="ml-2 h-4 w-4" />
-        </Button>
+        <div className="flex flex-wrap gap-3">
+          <Button className="bg-primary hover:bg-blue-700 text-white">
+            Find Local Legal Aid <ExternalLink className="ml-2 h-4 w-4" />
+          </Button>
+          <Button variant="outline">
+            Download Full Rights Guide
+          </Button>
+        </div>
       </div>
     </div>
   );
